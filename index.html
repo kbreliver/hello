@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天气看板 - Weather Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app">
+        <!-- 头部导航 -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-cloud-sun"></i>
+                        <h1>天气看板</h1>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" id="cityInput" placeholder="输入城市名称...">
+                        <button id="searchBtn"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="location-btn">
+                        <button id="locationBtn" title="获取当前位置">
+                            <i class="fas fa-location-dot"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main">
+            <div class="container">
+                <!-- 加载状态 -->
+                <div id="loading" class="loading">
+                    <div class="loader"></div>
+                    <p>正在获取天气信息...</p>
+                </div>
+
+                <!-- 错误状态 -->
+                <div id="error" class="error hidden">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>获取天气信息失败</h3>
+                    <p id="errorMessage">请检查网络连接或稍后重试</p>
+                    <button id="retryBtn">重试</button>
+                </div>
+
+                <!-- 天气内容 -->
+                <div id="weatherContent" class="weather-content hidden">
+                    <!-- 当前天气卡片 -->
+                    <div class="current-weather">
+                        <div class="current-info">
+                            <div class="location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span id="currentLocation">北京</span>
+                            </div>
+                            <div class="temperature">
+                                <span id="currentTemp">22°</span>
+                                <div class="temp-unit">
+                                    <button id="tempUnit" class="unit-toggle">°C</button>
+                                </div>
+                            </div>
+                            <div class="weather-description">
+                                <span id="weatherDesc">晴朗</span>
+                            </div>
+                            <div class="feels-like">
+                                体感温度 <span id="feelsLike">24°</span>
+                            </div>
+                        </div>
+                        <div class="current-icon">
+                            <img id="weatherIcon" src="" alt="天气图标">
+                        </div>
+                    </div>
+
+                    <!-- 天气详情卡片 -->
+                    <div class="weather-details">
+                        <h3>天气详情</h3>
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <i class="fas fa-eye"></i>
+                                <div class="detail-info">
+                                    <span class="label">能见度</span>
+                                    <span class="value" id="visibility">10 km</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-droplet"></i>
+                                <div class="detail-info">
+                                    <span class="label">湿度</span>
+                                    <span class="value" id="humidity">65%</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-wind"></i>
+                                <div class="detail-info">
+                                    <span class="label">风速</span>
+                                    <span class="value" id="windSpeed">5 km/h</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-gauge"></i>
+                                <div class="detail-info">
+                                    <span class="label">气压</span>
+                                    <span class="value" id="pressure">1013 hPa</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-sun"></i>
+                                <div class="detail-info">
+                                    <span class="label">紫外线指数</span>
+                                    <span class="value" id="uvIndex">中等</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-temperature-high"></i>
+                                <div class="detail-info">
+                                    <span class="label">露点</span>
+                                    <span class="value" id="dewPoint">15°</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 24小时预报 -->
+                    <div class="hourly-forecast">
+                        <h3>24小时预报</h3>
+                        <div class="hourly-scroll">
+                            <div id="hourlyData" class="hourly-items">
+                                <!-- 动态生成 -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7天预报 -->
+                    <div class="daily-forecast">
+                        <h3>7天预报</h3>
+                        <div id="dailyData" class="daily-items">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 底部信息 -->
+        <footer class="footer">
+            <div class="container">
+                <p>数据来源: <a href="https://openweathermap.org/" target="_blank">OpenWeatherMap</a></p>
+                <p id="lastUpdate">最后更新: --</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
